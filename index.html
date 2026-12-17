@@ -5,6 +5,12 @@
 <title>ShopDeals – Smart Deals from Top Stores</title>
 <meta name="claude:search" content="A premium affiliate shopping marketplace similar to Flipkart or Shopsy. Browse categories, daily deals with countdown, filters and sorting, wishlist, cart with coupons, own-product checkout via WhatsApp, Buy Now affiliate links, and an admin dashboard with CSV bulk upload and Supabase sync. Dark navy and violet design.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1437">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--nv:#0b1437;--pri:#5b3df5;--pri2:#8b5cf6;--ac:#ff7a1a;--ok:#12a150;--bg:#f4f5fb;--card:#fff;--tx:#12183a;--mut:#667091;--bd:#e3e6f3;--sh:0 4px 18px rgba(20,25,70,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0e24;--card:#141a3a;--tx:#eef0ff;--mut:#9aa3c7;--bd:#262d57;--sh:0 4px 18px rgba(0,0,0,.4);color-scheme:dark}}
@@ -399,6 +405,7 @@ let lt=0,ltt;function logoTap(){lt++;clearTimeout(ltt);ltt=setTimeout(()=>lt=0,2
 function chkHash(){if(location.hash==="#"+ADMIN_HASH)adminOpen()}
 addEventListener("hashchange",chkHash);setInterval(()=>{if(TOK)restore()},300000);
 load().then(chkHash);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
